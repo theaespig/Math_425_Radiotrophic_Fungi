@@ -1,0 +1,8 @@
+# Latex output files
+*.aux
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+.DS_Store

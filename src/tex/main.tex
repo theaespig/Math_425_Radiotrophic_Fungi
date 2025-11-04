@@ -1,0 +1,310 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{graphicx} %package to manage images
+\graphicspath{ {../images/} }
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage[rightcaption]{sidecap}
+
+\usepackage{wrapfig}
+
+
+\title{Mathematical Model of Radiotrophic Fungi and Radiation Decay}
+\author{Thea Spigarelli}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Abstract}
+Radiotrophic fungi are capable of utilizing ionizing radiation for metabolic processes. These fungi can be found in the International Space Station (ISS) \cite{frontiers} and around the Chernobyl reactor site \cite{yourstory}. In this paper we will formulate a model using ordinary differential equations describing the interaction between fungal biomass and radiation levels, incorporating natural decay and fungal absorption of radiation. The goals of this model will be to see how effective radiotrophic fungi are at regulating radiation levels, and if they prove to be effective, to what extent could they make high radiation zones safer such as space travel \cite{nasa}.
+
+\section{Introduction}
+Every living thing uses and needs energy to survive and reproduce. Many plants use a process called photosynthesis in which they use radiation from the sun to convert carbon dioxide into glucose with a byproduct of oxygen \cite{natgeo}. Other organisms can use other energy sources to produce fuel, many of these organisms fall under the category of extremophiles as they have adapted to live in harsh environments where most organisms would perish. Some examples of extremophiles are thermophiles, some of which use heat from geothermal vents in the ocean to create energy, and halophiles, which thrive in extremely salty environments, like brine shrimp. 
+
+In this paper, we are going explore a radiotrophic fungi called, Cladosporium Sphaerospermum, an extremophile that uses ionizing radiation as an energy source. \cite{biorxiv}. Cladosporium Sphaerospermum uses a process called radiosynthesis in which melanin in the cell walls is able to protect the cell and absorb the radiation. Melanin is a molecule found in our hair, skin, and eyes, and can cause pigmentation, but it also helps protects our skin and eyes from light \cite{med}.
+
+As we are still learning about these fungi, we will be looking at the exclusion zone of the Chernobyl reactor site as a primary location to model the growth of Cladosporium Sphaerospermum as this is one of the main locations where it has been found. 
+
+One of the most prevalent radioactive isotopes that resulted from the Chernobyl accident is Cesium 137 due to it's longer half life of about 30 years \cite{chernobylgallery}. To aid in the simplification of our model, we will assume that this is the only isotope present. Cesium 137, which has an atomic number of 55, is an unstable isotope that undergoes beta decay. In this process one of the neutrons decays into a proton, releasing a beta particle, an electron, and a neutrino, a particle that weakly interacts with matter. We are left with Barium 137 with a nucleus in an excited state that quickly drops to a lower state releasing a gamma ray
+\cite{lbl}. This gamma ray produces immense amounts of energy that is harmful for most forms of life. However, Cladosporium Sphaerospermum uses this energy for metabolic processes in order to grow and reproduce. 
+
+\subsection{Assumptions}
+For our model, we will assume:
+\begin{itemize}
+  \item Radiation is the fungi's only source of energy and they need it to survive.
+  \item Cesium 137 is the only radioactive isotope.
+  \item Fungi are contained in the exclusion zone of the Chernobyl accident which is 30 square kilometers.
+  \item Radiation is equally distributed by a gaussian plume model and all of it can be used for fungal growth.
+  \item We assumed an initial biomass of 1 cell. 
+  \item Lots of assumptions came from other biological systems such as other fungi and bacteria. 
+  \item We assumed a logistic growth of the fungi. 
+
+\end{itemize}
+
+
+
+    
+\section{Model Equations}
+
+\subsection{Cesium 137 equation}
+\begin{equation}
+\frac{dC}{dt} = -\lambda_{cs} \cdot C
+\end{equation}
+Where: 
+\begin{itemize}
+    \item $C$ is the amount of Cesium in atoms
+    \item $\lambda_{cs}$ is the decay rate in years,
+\end{itemize}
+
+We can solve this equation explicitly: 
+\[C = C_0e^{-\lambda_{cs}t}\]
+We graphed it with years on the x-axis and cesium atoms on the y-axis.
+
+\includegraphics[scale=.4]{cesiumdecay.png}
+
+This is what we would expect a normal radioactive decay to look like. 
+
+\subsection{Radiation equation}
+We now model the amount of radiation that can be used by the fungi as energy.
+\begin{equation}
+\frac{dR}{dt} = j\lambda_{cs}C(t)- u N R
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item $R$ is the energy in Mega-electron volts,
+    \item $j$ is the conversion factor to MeV,
+    \item $\lambda_{cs}$ is the decay rate in years,
+    \item $u$ is rate at which the fungi can absorb the radiation in cell$^{-1}$ years$^{-1}$,
+    \item $C(t)$ is the function of Cesium 137 decay
+\end{itemize}
+
+\subsection{Fungal Growth Equation}
+This is our equation to model the fungal growth: 
+\begin{equation}
+\frac{dN}{dt} = k R N \left(1 - \frac{N}{K} \right) - d N,
+\end{equation}
+where:
+\begin{itemize}
+    \item $N$ is the fungal biomass,
+    \item $k$ is the fungal growth rate,
+    \item $K$ is the carrying capacity,
+    \item $d$ is the natural fungal death rate,
+    \item $E$ is energy provided from the radiation.
+\end{itemize}
+
+
+
+\subsection{System}
+Since we could explicitly solve our $C$ equation, the system of differential equations is given by:
+
+\begin{align}
+&\frac{dR}{dt} = j\lambda_{\text{cs}} C(t) - u N R \\
+&\frac{dN}{dt} = k R N \left(1 - \frac{N}{K} \right) - d N
+\end{align}
+
+\subsection{Initial conditions}
+
+In deciding initial conditions for the state variables, we made the assumption that there was only 1 cell of the fungus to begin with. We also assumed that there was no initial radiation and we tried to approximate the cesium levels after the accident in Chernobyl. There were 80,000 terabequerels of cesium 137 estimated \cite{radioactivity} to have been released in the vicinity. The affected area was about 150,000 square kilometers, and the exclusion zone being 30 square kilometers. We model the radiation distribution with a gaussian Plume Model to estimate the becquerels within the exclusion zone \cite{oregonstate}. \[C(r)=\frac{Q}{2 \pi\sigma^2} e^{-\frac{r^2}{2\sigma^2}}\]
+We then integrated this from $0, 30$ to obtain the cesium in our exlcustion zone. 
+After this process, we are left with, \[N_0=1\] \[R_0=0\] and \[C_0=1.59146\cdot10^9 \text{ becquerels.}\] 
+\subsection{Parameter Values}
+Now we must decide the parameters' values. 
+We can find the decay rate $\lambda_{cs}$ by the radiation decay of cesium 137. We can find this value with the half-life of this isotope (\cite{phys}). It can be modeled by: \[\lambda_{cs}=\frac{\ln(2)}{t_{half}}\]
+Where $t_{half}= 30.17$ years. \[\lambda_{cs}=.023\]
+
+The other parameters are a little less straightforward. We will start with the carrying capacity, $K$. Some fungi can have a biomass of 700-900 kilograms per hectare. \cite{sciencedirect}. Averaging this and converting to SI units, we have an estimate of $0.08$ kilograms per square meter of fungi. Fungi are typically 2-4 times larger than bacteria with a size of 2-10 micro meters  \cite{microbenotes} and a fungi typically has a mass of $27 *10^{-12}$ grams or 27 picograms. \cite{aps}. Using these numbers we can calculate the number of cells in 1 square kilometer. There could be about $8\cdot10^{13}$ cells of fungi in each square meter. Converting to square kilometers and and scaling by 30 for our exclusion zone, we have $2.4*10^{21}$ cells per 30 square kilometers.  We will use that as our carrying capacity: 
+\[K=8.88889\cdot10^8\]
+
+Due to a lack of information on radiotrophic fungi, to estimate our fungal growth and death rate, we will assume a growth similar to that of other fungi. We will assume the fungal population doubles once per day assuming a slow rate of only sexual growth, \cite{britannica} given the right food/space/temperature, so \[k= 2\ln2=0.693147\]
+and we will assume the fungal population declines at a rate of \[d =.1\] In units per day. 
+
+The parameter $j$ is the energy from radiation, and each decay releases $1.176$ Mega electron volts \cite{nordin}, thus,\[j=1.176\]  
+
+We have one final parameter which is our uptake value, or the proportion of radiation that the fungi absorb. We have no data on this value so I chose \[u=.00001\]
+This value was chosen after some testing and seeing which values were able to show interpretable results. 
+
+\section{Analysis}
+
+\subsection{Steady States}
+
+We will look at the steady states of the system to better understand how our model works. 
+
+\subsubsection{N Nullclines}
+\[N^*=0, K(1-\frac{d}{kR})\]
+\[R^*= \frac{d}{k-\frac{kN}{K}}\]
+
+
+\subsubsection{R Nullclines}
+\[N^*=\frac{j\lambda_{cs}C}{uR}\]
+\[R^*=\frac{j\lambda_{cs}C}{uN}\]
+
+\subsubsection{Steady States}
+For the steady states of the system, we only looked at the two states that had a non-zero fungal population.  
+
+\[(N^*,R^*)=\]\[\Big(K(1-\frac{d}{kR}),\frac{j\lambda_{cs}C}{uN}\Big)\],\[\Big(\frac{j\lambda_{cs}C}{uR},\frac{d}{k-\frac{kN}{K}}\Big)\]
+
+\includegraphics[scale=.4]{SteadyStates1.png}
+
+This is what we were able to produce in python for the nullclines and steady states. 
+
+\includegraphics[scale=.3]{radiotrophicphaseportrait.png}
+
+This is a phase portrait made in mathematica, with $N$ on the x-axis, and $R$ on the y-axis. 
+
+\subsubsection{Stability Analysis}
+We linearize the system to obtain: \[
+J = \begin{bmatrix}
+k R^* (1 - \frac{2N^*}{K}) - d & k N^* (1 - \frac{N^*}{K}) \\
+-u R^* & -uN^*
+\end{bmatrix}
+\]
+
+We use python to numerically analyze the stability of our two fixed points. 
+
+\[N^* = 888677962.8626131, R^* = 21060.013174817617\]
+
+\includegraphics[scale=.5]{Screenshot 2025-04-08 at 3.41.54 PM.png}
+
+We see that this is a stable node, as both eigenvalues are negative. 
+At our other fixed point
+
+\[N^* = 88060.51626059822, R^*= 212730998.3060753 \]
+
+\includegraphics[scale=.5]{Screenshot 2025-04-08 at 3.41.03 PM.png}
+
+We see that this is an unstable point as both eigenvalues are positive. 
+
+
+\subsection{Numerical Analysis}
+
+Using the parameters determined in section 3, and plotting in python we obtain: 
+
+\includegraphics[scale=.5]{graph2.png}
+
+These results are hard to interpret as the growth happens so fast and the radiation immediately plummets. We scaled the growth rate $k$, by $u$ to try and obtain better results. This yielded: 
+
+
+\includegraphics[scale=.5]{graph1.png}
+
+Note that the unit of time is in days. This yields results that are easier to interpret, but it does not seem to model the biology correctly yet. We see that the fungal population shoots up, not quite to carrying capacity, and the radiation seems to asymptote as well.  
+
+\subsection{Past Model}
+Some interesting results were achieved with different parameters that did not have the correct units or parameters biologically. Here were the results: 
+
+\includegraphics[scale=.5]{funginew1.png}
+
+Parameters for the graphs:
+\[N_0=1, R_0=0, C_0=1.41444 * 10**6\]
+\[\lambda_{cs}=.023, k= 1.386, d=3.4657, K=8.88889\cdot10^8\]
+The difference between the two was different values of $u$.
+
+\includegraphics[scale=.5]{funginew2.png}
+
+The time scale in these dealt with years and days. The cesium was modeled with a decay in years, yet the growth and death of the microbes was in days. This yielded some interesting results showing more of what I would have expected to happen in my model.  
+
+\subsection{Non-Dimensional System}
+
+Another means of analyzing the system was to non-dimensionalize. In order to do this we use:
+\[n = \frac{N}{K}, r = \frac{R}{R_0}, \tau=t \lambda_{cs}\]
+
+This leads us to our new parameters: 
+\begin{itemize}
+    \item $\alpha = \frac{ukR_0K}{\lambda_{cs}} $
+    \item $ \delta = \frac{d}{\lambda_{cs}}$
+    \item $ \beta= \frac{jC_0}{R_0}$
+    \item $ \sigma= \frac{uC_0}{N_0}$
+\end{itemize}
+Using these new parameters we obtain our non-dimensional system: 
+
+\[\frac{dn}{d\tau}=\alpha rn(1-n)-\delta n\]
+\[\frac{dr}{d\tau}=\beta c- \sigma n r\]
+
+\subsubsection{Linearizing the System}
+Linearizing this system was easier, but more analysis on this non-dimensional system was not able to be completed. This is left as future work. Here we have simply found the Jacobian:
+\[
+J = \begin{bmatrix}
+\alpha r (1 - 2n) - \delta & \alpha n (1 - n) \\
+-\sigma r & -\sigma n
+\end{bmatrix}
+\]
+
+\subsection{First Model}
+This section is included to show how the model evolved and changed to better model the biology and ecosystem. 
+This first model had two state variables, $R_0$, for the radiation, and $N_0$ for the fungal population.  
+\[\frac{dN}{dt}=kRN\Big(1-\frac{N}{K}\Big)-dN\]
+\[\frac{dR}{dt}=-\lambda_{cs}R-uNR\]
+This model had a flawed assumption that the fungi could directly consume the radiation from the cesium even before it decayed. 
+Some of the graphs from this model were as follows:
+
+\includegraphics[scale=.5]{nofungi.png}
+
+This graph shows the cesium decay assuming no fungi.
+
+\includegraphics[scale=.5]{fungi3.png}
+
+This graph shows what it looked like when fungi were added. We can see that the exponential decay of cesium was greatly affected, which should not happen in our model. 
+
+
+\section{Conclusion}
+This model was able to produce some results and help us better understand the question if radiotrophic fungi can reduce radiation levels. The results suggest that these fungi may hold potential as a natural radiation shield, but this application requires further investigation. More accurate data for the parameters and fine-tuning of the model would greatly aid in this effort. Another application that would be interesting would be to focus on smaller controlled environments with this fungi, such as the International Space Station, and incorporating different isotopes, especially ones with shorter half-lives, in our current model to see how more dynamic interactions could affect growth of the fungi.
+
+\begin{thebibliography}{9}
+
+\bibitem{frontiers}
+Frontiers. *Fungi on the International Space Station*. \url{https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.877625/full}
+
+\bibitem{yourstory}
+YourStory. *Chernobyl Radiation Absorbing Fungi*. \url{https://yourstory.com/2024/08/chernobyl-radiation-absorbing-fungi-future-space-travel}
+
+\bibitem{nasa}
+NASA. *Why Space Radiation Matters*. \url{https://www.nasa.gov/missions/analog-field-testing/why-space-radiation-matters/}
+
+\bibitem{natgeo}
+National Geographic. *Photosynthesis*. \url{https://education.nationalgeographic.org/resource/photosynthesis/}
+
+\bibitem{biorxiv}
+Biorxiv. *Cladosporium Sphaerospermum Study*. \url{https://www.biorxiv.org/content/10.1101/2020.07.16.205534v7.full.pdf}
+
+\bibitem{med}
+National Library of Medicine. *Melanin Overview*. \url{https://www.ncbi.nlm.nih.gov/books/NBK459156/}
+
+\bibitem{chernobylgallery}
+The Chernobyl Gallery. *Radiation Levels*. \url{http://www.chernobylgallery.com/chernobyl-disaster/radiation-levels/}
+
+\bibitem{lbl}
+Lawrence Berkeley National Laboratory. *Radiation Decay*. \url{https://www2.lbl.gov/abc/experiments/Experiment6.html}
+
+\bibitem{radioactivity}
+Radioactivity.eu.com. *Cesium Release Estimate*. \url{https://radioactivity.eu.com/articles/nuclearenergy/chernobyl_caesium}
+
+\bibitem{oregonstate}
+Oregon State University. *Gaussian Plume Model*. \url{https://courses.ecampus.oregonstate.edu/ne581/eleven/plume.htm}
+
+\bibitem{phys}
+LibreTexts. *Half-life and Activity*. \url{https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/31%3A_Radioactivity_and_Nuclear_Physics/31.05%3A_Half-Life_and_Activity}
+
+\bibitem{sciencedirect}
+ScienceDirect. *Fungal Biomass*. \url{https://www.sciencedirect.com/science/article/pii/S1754504812001274}
+
+\bibitem{microbenotes}
+Microbe Notes. *Fungi vs. Bacteria*. \url{https://microbenotes.com/bacteria-vs-fungi/}
+
+\bibitem{aps}
+APS Physics. *Fungal Cell Mass*. \url{https://physics.aps.org/articles/v5/s140}
+
+\bibitem{britannica}
+Encyclopædia Britannica. *Photosynthesis*. \url{https://www.britannica.com/science/photosynthesis}
+
+\bibitem{nordin}
+Nordin, J. *Quantum Mechanics and the Atom*. Purdue University Chemistry Education. \url{https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch21/quantum.php}
+
+\end{thebibliography}
+
+
+\end{document}
